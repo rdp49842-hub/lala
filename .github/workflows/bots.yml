@@ -1,0 +1,36 @@
+
+name: Telegram Bots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run DogLA
+        env:
+          BOT_TOKEN_1: ${{ secrets.BOT_TOKEN_1 }}
+          BOT_TOKEN_2: ${{ secrets.BOT_TOKEN_2 }}
+          BOT_TOKEN_3: ${{ secrets.BOT_TOKEN_3 }}
+          BOT_TOKEN_4: ${{ secrets.BOT_TOKEN_4 }}
+          BOT_TOKEN_5: ${{ secrets.BOT_TOKEN_5 }}
+          BOT_TOKEN_6: ${{ secrets.BOT_TOKEN_6 }}
+          BOT_TOKEN_7: ${{ secrets.BOT_TOKEN_7 }}
+          BOT_TOKEN_8: ${{ secrets.BOT_TOKEN_8 }}
+          BOT_TOKEN_9: ${{ secrets.BOT_TOKEN_9 }}
+          BOT_TOKEN_10: ${{ secrets.BOT_TOKEN_10 }}
+        run: python "𝐃ᴏɢʟᴀ.py"
