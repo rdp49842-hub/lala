@@ -3859,7 +3859,7 @@ def _start_optional_keepalive() -> None:
                 self.send_response(200)
                 self.send_header("Content-Type", "text/plain; charset=utf-8")
                 self.end_headers()
-                self.wfile.write(b"𝐀ʟᴘʜᴀ V2.3 PRO ONLINE")
+                self.wfile.write("𝐀ʟᴘʜᴀ V2.3 PRO ONLINE".encode("utf-8"))
 
             def do_HEAD(self):
                 self.send_response(200)
